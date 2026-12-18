@@ -21,7 +21,7 @@ def bitset_try(block, W, s, e, cap, abort_front, abort_until):
         if f & target:
             return d
         unvis ^= f
-        if d % 64 == 0 and 128 <= d < abort_until and f.bit_count() < abort_front:
+        if d & 63 == 0 and 128 <= d < abort_until and f.bit_count() < abort_front:
             return None
     return -1
 
@@ -123,7 +123,8 @@ def solve(block):
                     return d
                 g[q] = 35
                 ap(q)
-        if len(nxt) > thr and not tried and d >= 12 and len(nxt) * 3 > d:
+        ln = len(nxt)
+        if ln > thr and not tried and d >= 12 and ln * 3 > d:
             tried = True
             cap = int(2240 * g.count(46) / n) + 50
             ans = bitset_try(block, W, s - W, e - W, cap, be * 3 // 10, manh * 4 // 5)
